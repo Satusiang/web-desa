@@ -69,7 +69,7 @@ textarea{min-height:70px;resize:vertical}
 #page table.id td.c{width:5mm}
 .ttd{display:flex;justify-content:space-between;margin-top:18px}
 .ttd .blk{text-align:center;min-width:62mm}
-.ttd .sp{height:24mm}
+.ttd .sp{height:var(--sp,24mm)}
 .ttd .nm{font-weight:bold;text-decoration:underline;text-transform:uppercase}
 .kosong{color:#999}
 #page .mh-tgl{text-align:right;margin:0 0 12px}
@@ -124,7 +124,7 @@ details.tpl summary{cursor:pointer;font-weight:600}
   .grid{display:block}
   .previewwrap{background:none;padding:0;border-radius:0}
   .pagebox{width:auto!important;height:auto!important}
-  #page{position:static;transform:none!important;box-shadow:none}
+  #page{position:static;transform:none!important;box-shadow:none;min-height:0!important;break-inside:avoid}
 }
 </style>
 </head>
@@ -401,6 +401,16 @@ function todayISO(){ const n=new Date(); return `${n.getFullYear()}-${String(n.g
 
 function allFields(t){ return (t.identitas ? STD : []).concat(t.fields); }
 
+// Tambahkan desa/kecamatan/kabupaten hanya bila belum tertulis di alamat (mis. "Ds Karangbahagia, Kec. ...")
+function alamatLengkap(a, S){
+  a = String(a||'').trim().replace(/[,.\s]+$/,''); if(!a) return '';
+  const rata = x=> String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const ra = rata(a), bag = [];
+  if(!ra.includes(rata(S.desa))) bag.push(`Desa ${S.desa}`, `Kecamatan ${S.kecamatan}`);
+  else if(!/\bkec/i.test(a)) bag.push(`Kecamatan ${S.kecamatan}`);
+  if(!ra.includes(rata(S.kabupaten))) bag.push(`Kabupaten ${S.kabupaten}`);
+  return [a].concat(bag).join(', ');
+}
 function context(t, data, S){
   const c = {desa:S.desa, kecamatan:S.kecamatan, kabupaten:S.kabupaten};
   allFields(t).forEach(f=>{
@@ -416,14 +426,14 @@ function context(t, data, S){
     c[f.k] = v;
   });
   c.ttl = (c.tempat_lahir||c.tanggal_lahir) ? `${c.tempat_lahir||'…'}, ${c.tanggal_lahir||'…'}` : '';
-  c.alamat_lengkap = c.alamat ? `${c.alamat}, Desa ${S.desa}, Kecamatan ${S.kecamatan}, Kabupaten ${S.kabupaten}` : '';
+  c.alamat_lengkap = alamatLengkap(c.alamat, S);
   if(t.bentuk==='permohonan'){
     c.keperluan_kalimat = c.keperluan ? ' '+c.keperluan.replace(/[.\s]+$/,'') : '';
     if(data._pemohon==='desa'){ // pemohon = Pemerintah Desa, diwakili penandatangan surat
       const pengganti = data._signer==='pengganti';
       c.nama = ((pengganti ? S.pengganti_nama : S.kades)||'').toUpperCase();
       c.pekerjaan = pengganti ? `${S.pengganti_jabatan} Desa ${S.desa}`.replace(/Desa Desa/,'Desa') : `Kepala Desa ${S.desa}`;
-      c.alamat_lengkap = S.alamat_kantor ? `${S.alamat_kantor}, Desa ${S.desa}, Kecamatan ${S.kecamatan}, Kabupaten ${S.kabupaten}` : '';
+      c.alamat_lengkap = alamatLengkap(S.alamat_kantor, S);
       c.nik = ''; c.no_hp = S.telp||'';
     }
   }
@@ -468,7 +478,7 @@ function renderPermohonan(t, data, S, c, nomor){
   <table class="mh"><tr><td>${tableHTML(baris.concat([['Lampiran',c.lampiran?'{lampiran}':'-'],['Perihal','{perihal}']]), c)}</td>
   <td class="mh-kanan"><div>Kepada</div><div class="mh-yth"><span>Yth.</span><b>${fill('{tujuan}',c)}</b></div><div class="mh-di">di –</div><div class="mh-tmp">Tempat</div></td></tr></table>`;
   h += isiBody(desa ? Object.assign({}, t, {body:t.body.map(b=> b.tbl ? {tbl:b.tbl.map(r=> r[0]==='Pekerjaan' ? ['Jabatan'].concat(r.slice(1)) : r)} : b)}) : t, c, data);
-  if(desa) return h + `<div class="ttd"><div></div><div class="blk"><div>Yang bermohon,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
+  if(desa) return h + `<div class="ttd"><div></div><div class="blk"><div>Pemohon,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
   const tahu = data._mengetahui ? `<div class="blk"><div>Mengetahui,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc((pengganti?S.pengganti_nama:S.kades)||'……………')}</div></div>` : '<div></div>';
   h += `<div class="ttd">${tahu}<div class="blk"><div>&nbsp;</div><div>Pemohon,</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
   return h;
@@ -503,10 +513,23 @@ function renderLetter(t, data, S, nomor){
 // ---------- page sizing ----------
 const MM = 96/25.4;
 function paper(S){ return S.kertas==='F4' ? {w:215,h:330} : {w:210,h:297}; }
+// Surat yang kepanjangan dipadatkan bertahap (huruf, jarak baris, ruang tanda tangan) supaya tetap 1 halaman saat dicetak.
+// Fungsi ini juga disisipkan ke berkas arsip ZIP, jadi harus berdiri sendiri.
+function pasSatuHalaman(page, tinggiMM, mm){
+  const tahap = [[12,1.45,24],[12,1.35,20],[11.5,1.3,18],[11,1.3,16],[10.5,1.25,16],[10,1.2,14]]; // [huruf pt, jarak baris, ruang ttd mm]
+  const batas = (tinggiMM-3)*mm; // sisakan 3 mm untuk selisih pembulatan printer
+  const mh = page.style.minHeight; page.style.minHeight = '0';
+  for(const [f,lh,sp] of tahap){
+    page.style.fontSize = f+'pt'; page.style.lineHeight = String(lh); page.style.setProperty('--sp', sp+'mm');
+    if(page.scrollHeight <= batas) break;
+  }
+  page.style.minHeight = mh;
+}
 function layoutPage(S){
   const pg = paper(S);
   const page = document.getElementById('page'), box = document.getElementById('pagebox');
   page.style.width = pg.w+'mm'; page.style.minHeight = pg.h+'mm';
+  pasSatuHalaman(page, pg.h, MM);
   const avail = box.parentElement.clientWidth - 32;
   const pw = pg.w*MM;
   const sc = Math.min(1, avail/pw);
@@ -720,8 +743,9 @@ function berkasSurat(r, css){
 @page{size:${pg.w}mm ${pg.h}mm;margin:0}
 body{margin:0;background:#e3e6e2}
 #page{position:static!important;transform:none!important;width:${pg.w}mm;min-height:${pg.h}mm;margin:16px auto;box-sizing:border-box}
-@media print{body{background:#fff}#page{margin:0;box-shadow:none}}
-</style></head><body><div id="page">${renderLetter(t, r.data||{}, S, r.nomor)}</div></body></html>`;
+@media print{body{background:#fff}#page{margin:0;box-shadow:none;min-height:0!important}}
+</style></head><body><div id="page">${renderLetter(t, r.data||{}, S, r.nomor)}</div>
+<script>(${pasSatuHalaman.toString()})(document.getElementById('page'), ${pg.h}, 96/25.4);<\/script></body></html>`;
 }
 // sel CSV: diberi kutip bila perlu; isian yang diawali = + - @ diberi ' supaya tidak dijalankan sebagai rumus di Excel
 function csvSel(v){ if(v && v.nik) return `="${String(v.nik).replace(/\D/g,'')}"`; v = String(v??''); if(/^[=+\-@]/.test(v)) v = "'"+v; return /[";\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
