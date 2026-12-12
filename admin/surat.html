@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Layanan Surat – Admin Desa Karang Bahagia</title>
+<title>Layanan Surat – Admin Desa Karangbahagia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex, nofollow">
@@ -130,7 +130,7 @@ details.tpl summary{cursor:pointer;font-weight:600}
 <header>
   <div>
     <h1>Pembuat Surat Desa</h1>
-    <div class="sub" id="hdrsub">Desa Karang Bahagia</div>
+    <div class="sub" id="hdrsub">Desa Karangbahagia</div>
   </div>
   <nav>
     <a href="./" style="color:#fff;align-self:center;margin-right:8px;font-size:14px">← Admin</a>
@@ -326,7 +326,7 @@ const TEMPLATES = [
     {k:'nama_kegiatan',l:'Nama kegiatan / usaha',req:1,ph:'mis. pembangunan usaha Depot Air Minum'},
     {k:'luas_lahan',l:'Luas lahan (m²)',t:'number',half:1,suf:' m²'},
     {k:'luas_bangunan',l:'Luas bangunan (m²)',t:'number',half:1,suf:' m²'},
-    {k:'lokasi_kegiatan',l:'Lokasi kegiatan',req:1,ph:'Kp. ..., RT 001/RW 002, Desa Karang Bahagia, Kec. Karang Bahagia'},
+    {k:'lokasi_kegiatan',l:'Lokasi kegiatan',req:1,ph:'Kp. ..., RT 001/RW 002, Desa Karangbahagia, Kec. Karang Bahagia'},
     {k:'koordinat',l:'Titik koordinat (boleh kosong, satu titik per baris)',t:'textarea',ph:'mis. -6.251234, 107.123456'},
     {k:'keperluan',l:'Keperluan / dasar permohonan (boleh kosong)',t:'textarea',ph:'mis. sebagai persyaratan pengurusan Persetujuan Bangunan Gedung (PBG)'},
     {k:'dok_lampiran',l:'Dokumen yang dilampirkan (satu per baris)',t:'textarea',req:1,
@@ -338,7 +338,7 @@ const TEMPLATES = [
     {p:'Demikian permohonan ini kami sampaikan. Atas perhatian dan bantuannya, kami ucapkan terima kasih.'}]}
 ];
 
-const DEF_SET = {kabupaten:'Bekasi',kecamatan:'Karang Bahagia',desa:'Karang Bahagia',alamat_kantor:'',kodepos:'',telp:'',email:'',kades:'Caum',pengganti_nama:'',pengganti_jabatan:'Sekretaris Desa',kertas:'A4',format:'{kode}/{nomor}/{kodedesa}/{bulan}/{tahun}',kodedesa:'Ds.KB',digit:3,petugas:'',logo:''};
+const DEF_SET = {kabupaten:'Bekasi',kecamatan:'Karang Bahagia',desa:'Karangbahagia',alamat_kantor:'',kodepos:'',telp:'',email:'',kades:'Caum',pengganti_nama:'',pengganti_jabatan:'Sekretaris Desa',kertas:'A4',format:'{kode}/{nomor}/{kodedesa}/{bulan}/{tahun}',kodedesa:'Ds.KB',digit:3,petugas:'',logo:''};
 
 // ---------- storage ----------
 let storeOK = true, mem = null;
@@ -347,6 +347,9 @@ function load(){
   try{ const raw = localStorage.getItem(KEY); d = raw ? JSON.parse(raw) : null; }catch(e){ storeOK = false; }
   if(!d) d = {};
   d.settings = Object.assign({}, DEF_SET, d.settings||{});
+  // ejaan resmi: Desa Karangbahagia (disambung), Kecamatan Karang Bahagia (dipisah)
+  if(d.settings.desa==='Karang Bahagia') d.settings.desa = 'Karangbahagia';
+  if(d.settings.kecamatan==='Karangbahagia') d.settings.kecamatan = 'Karang Bahagia';
   d.counter = d.counter || {year:new Date().getFullYear(), last:0};
   d.letters = d.letters || [];
   d.tpl = d.tpl || {};
