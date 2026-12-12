@@ -71,11 +71,9 @@ textarea{min-height:70px;resize:vertical}
 .ttd .sp{height:var(--sp,24mm)}
 .ttd .nm{font-weight:bold;text-decoration:underline;text-transform:uppercase}
 .kosong{color:#999}
-#page table.mh{width:100%;border-collapse:collapse;margin:0 0 14px}
-#page table.mh>tbody>tr>td{vertical-align:top;padding:0}
-#page table.mh td.mh-kanan{width:68mm;padding-left:6mm}
-#page table.mh table.id{margin:0}
-#page table.mh table.id td.k{width:22mm}
+#page table.id.mh-no{margin:0 0 12px}
+#page table.id.mh-no td.k{width:22mm}
+#page .mh-tujuan{margin:0 0 14px;max-width:110mm}
 #page .mh-yth{display:flex;gap:4px}
 #page .mh-yth b{font-weight:bold;text-transform:uppercase}
 #page .mh-di{margin-top:2px}
@@ -476,8 +474,8 @@ function renderPermohonan(t, data, S, c, nomor){
   const jabDesa = pengganti ? `a.n. Kepala Desa ${esc(S.desa)}<br>${esc(S.pengganti_jabatan)}` : `Kepala Desa ${esc(S.desa)}`;
   const baris = desa ? [['Nomor', nomor ? esc(nomor) : '<span class="kosong">(diberikan saat disimpan)</span>', 'html']] : [['Nomor', c.no_surat?'{no_surat}':'-']];
   const tempatTgl = `${esc(S.desa)}, ${tgl}`;
-  let h = (desa ? kopHTML(S) : '') + `<table class="mh"><tr><td>${tableHTML(baris.concat([['Lampiran',c.lampiran?'{lampiran}':'-'],['Perihal','{perihal}']]), c)}</td>
-  <td class="mh-kanan"><div>Kepada</div><div class="mh-yth"><span>Yth.</span><b>${fill('{tujuan}',c)}</b></div><div class="mh-di">di –</div><div class="mh-tmp">Tempat</div></td></tr></table>`;
+  let h = (desa ? kopHTML(S) : '') + tableHTML(baris.concat([['Lampiran',c.lampiran?'{lampiran}':'-'],['Perihal','{perihal}']]), c).replace('<table class="id">','<table class="id mh-no">')
+    + `<div class="mh-tujuan"><div>Kepada</div><div class="mh-yth"><span>Yth.</span><b>${fill('{tujuan}',c)}</b></div><div class="mh-di">di –</div><div class="mh-tmp">Tempat</div></div>`;
   h += isiBody(desa ? Object.assign({}, t, {body:t.body.map(b=> b.tbl ? {tbl:b.tbl.map(r=> r[0]==='Pekerjaan' ? ['Jabatan'].concat(r.slice(1)) : r)} : b)}) : t, c, data);
   if(desa) return h + `<div class="ttd"><div></div><div class="blk"><div>${tempatTgl}</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
   const tahu = data._mengetahui ? `<div class="blk"><div>Mengetahui,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc((pengganti?S.pengganti_nama:S.kades)||'……………')}</div></div>` : '<div></div>';
