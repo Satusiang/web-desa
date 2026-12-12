@@ -479,7 +479,7 @@ function renderPermohonan(t, data, S, c, nomor){
   let h = (desa ? kopHTML(S) : '') + `<table class="mh"><tr><td>${tableHTML(baris.concat([['Lampiran',c.lampiran?'{lampiran}':'-'],['Perihal','{perihal}']]), c)}</td>
   <td class="mh-kanan"><div>Kepada</div><div class="mh-yth"><span>Yth.</span><b>${fill('{tujuan}',c)}</b></div><div class="mh-di">di –</div><div class="mh-tmp">Tempat</div></td></tr></table>`;
   h += isiBody(desa ? Object.assign({}, t, {body:t.body.map(b=> b.tbl ? {tbl:b.tbl.map(r=> r[0]==='Pekerjaan' ? ['Jabatan'].concat(r.slice(1)) : r)} : b)}) : t, c, data);
-  if(desa) return h + `<div class="ttd"><div></div><div class="blk"><div>${tempatTgl}</div><div>Pemohon,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
+  if(desa) return h + `<div class="ttd"><div></div><div class="blk"><div>${tempatTgl}</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
   const tahu = data._mengetahui ? `<div class="blk"><div>Mengetahui,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc((pengganti?S.pengganti_nama:S.kades)||'……………')}</div></div>` : '<div></div>';
   h += `<div class="ttd">${tahu}<div class="blk"><div>${tempatTgl}</div><div>Pemohon,</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
   return h;
