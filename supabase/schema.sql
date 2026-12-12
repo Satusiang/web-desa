@@ -1,5 +1,5 @@
 -- =====================================================================
--- Skema database Website Desa Karang Bahagia
+-- Skema database Website Desa Karangbahagia
 -- Cara pakai: Supabase Dashboard -> SQL Editor -> New query -> tempel semua -> Run
 -- Aman dijalankan ulang (idempotent): tidak menghapus data yang sudah ada.
 --
@@ -344,7 +344,7 @@ insert into public.pengaturan (kunci, nilai) values
       jsonb_build_object('nama','Polisi','nomor','110'),
       jsonb_build_object('nama','Pemadam kebakaran','nomor','113'),
       jsonb_build_object('nama','Ambulans','nomor','119')))),
-  ('bumdes', jsonb_build_object('nama','BUM Desa Bahtera Nusantara','url','https://bahtera-nusantara.karangbahagia.workers.dev/','ringkasan','Badan Usaha Milik Desa Karang Bahagia yang mengelola usaha pangan desa.'))
+  ('bumdes', jsonb_build_object('nama','BUM Desa Bahtera Nusantara','url','https://bahtera-nusantara.karangbahagia.workers.dev/','ringkasan','Badan Usaha Milik Desa Karangbahagia yang mengelola usaha pangan desa.'))
 on conflict (kunci) do nothing;
 
 insert into public.perangkat (nama, jabatan, kelompok, urutan)

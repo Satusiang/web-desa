@@ -1,6 +1,6 @@
-# Website Desa Karang Bahagia
+# Website Desa Karangbahagia
 
-Website sementara Pemerintah Desa Karang Bahagia, Kecamatan Karang Bahagia, Kabupaten Bekasi.
+Website sementara Pemerintah Desa Karangbahagia, Kecamatan Karang Bahagia, Kabupaten Bekasi.
 Dipakai sampai domain resmi `.desa.id` selesai diurus. Cara kerjanya sama dengan website BUM Desa Bahtera Nusantara.
 
 ## Halaman

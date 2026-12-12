@@ -111,7 +111,7 @@ function terapkanPengaturan(cfg) {
   const fb = safeUrl(tp.foto_beranda);
   if (fb && $('#foto-beranda')) {
     $('#foto-beranda img').src = fb;
-    $('#foto-beranda img').alt = tp.keterangan_foto || 'Desa Karang Bahagia';
+    $('#foto-beranda img').alt = tp.keterangan_foto || 'Desa Karangbahagia';
     $('#foto-beranda figcaption').textContent = tp.keterangan_foto || '';
     $('#foto-beranda').hidden = false; // tampil di atas papan pengumuman
   }
@@ -136,7 +136,7 @@ function terapkanPengaturan(cfg) {
   const hitung = wl ? { dusun: wl.length, rw: wl.reduce((n, d) => n + d.rw.length, 0), rt: wl.reduce((n, d) => n + d.rw.reduce((m, r) => m + r.rt, 0), 0) } : {};
   ['penduduk', 'kk', 'laki', 'perempuan', 'dusun', 'rw', 'rt'].forEach(x => setText('st-' + x, fmt(s[x]) || (hitung[x] ? String(hitung[x]) : '')));
   ['luas', 'sawah', 'darat'].forEach(x => setText('st-' + x, s[x]));
-  if (s.tahun_data) setText('st-tahun', `Data Pemerintah Desa Karang Bahagia, tahun ${s.tahun_data}.`);
+  if (s.tahun_data) setText('st-tahun', `Data Pemerintah Desa Karangbahagia, tahun ${s.tahun_data}.`);
 
   const dar = (cfg.darurat || {}).daftar;
   if (Array.isArray(dar) && dar.length && $('#darurat')) {
@@ -166,7 +166,7 @@ function terapkanPengaturan(cfg) {
     // Link pendek (maps.app.goo.gl) tidak bisa disematkan: tampilkan peta hasil pencarian alamat kantor desa,
     // tombol tetap membuka titik dari link tersebut.
     if (!mp.embed && mp.link) {
-      const cari = (k.alamat || '').trim() ? `${k.alamat}, Karang Bahagia, Bekasi` : 'Kantor Desa Karang Bahagia, Karangbahagia, Bekasi';
+      const cari = (k.alamat || '').trim() ? `${k.alamat}, Karangbahagia, Bekasi` : 'Kantor Desa Karangbahagia, Kecamatan Karang Bahagia, Bekasi';
       mp.embed = `https://www.google.com/maps?q=${encodeURIComponent(cari)}&output=embed`;
     }
     if (mp.embed || mp.link) {
@@ -185,7 +185,7 @@ function metaSet(sel, isi) {
   if (el && isi) el.setAttribute('content', isi);
 }
 function seoArtikel(b, foto) {
-  const ringkasan = ringkas(b.isi, 160) || `Berita Desa Karang Bahagia: ${b.judul}`;
+  const ringkasan = ringkas(b.isi, 160) || `Berita Desa Karangbahagia: ${b.judul}`;
   metaSet('meta[name="description"]', ringkasan);
   metaSet('meta[property="og:title"]', b.judul);
   metaSet('meta[property="og:description"]', ringkasan);
@@ -201,8 +201,8 @@ function seoArtikel(b, foto) {
     headline: b.judul, datePublished: b.tanggal, dateModified: b.tanggal,
     inLanguage: 'id-ID', articleSection: b.kategori || undefined,
     image: foto || undefined, mainEntityOfPage: location.href,
-    author: { '@type': 'GovernmentOrganization', name: 'Pemerintah Desa Karang Bahagia' },
-    publisher: { '@type': 'GovernmentOrganization', name: 'Pemerintah Desa Karang Bahagia' },
+    author: { '@type': 'GovernmentOrganization', name: 'Pemerintah Desa Karangbahagia' },
+    publisher: { '@type': 'GovernmentOrganization', name: 'Pemerintah Desa Karangbahagia' },
   });
   document.head.appendChild(ld);
 }
@@ -363,7 +363,7 @@ function tampilLembaga(daftar, orang, dariDb) {
   const jejak = $('.kepala-hal .jejak'), h1 = $('.kepala-hal h1'), sub = $('.kepala-hal h1 + p');
   if (l) {
     const nama = l.singkatan && l.singkatan !== l.nama ? `${l.nama} (${l.singkatan})` : l.nama;
-    document.title = `${l.singkatan || l.nama} – Lembaga Desa Karang Bahagia`;
+    document.title = `${l.singkatan || l.nama} – Lembaga Desa Karangbahagia`;
     jejak.innerHTML = `<a href="index.html">Beranda</a> / <a href="profil.html">Profil</a> / <a href="lembaga.html">Lembaga Desa</a> / ${esc(l.singkatan || l.nama)}`;
     h1.textContent = nama; sub.textContent = l.ringkasan || '';
     const pengurus = pengurusLembaga(orang, l.kode);
@@ -482,7 +482,7 @@ async function berita(sb) {
     const box = $('#artikel');
     box.hidden = false;
     if (!data) { box.innerHTML = '<a class="kembali" href="berita.html">Kembali ke semua berita</a><p class="empty">Berita ini tidak ditemukan. Mungkin sudah dihapus atau alamatnya salah.</p>'; return; }
-    document.title = `${data.judul} – Desa Karang Bahagia`;
+    document.title = `${data.judul} – Desa Karangbahagia`;
     seoArtikel(data, foto0(data));
     const foto = safeUrl(data.foto_url);
     box.innerHTML = `<a class="kembali" href="berita.html">Kembali ke semua berita</a>
@@ -512,14 +512,14 @@ function gambarUMKM() {
   $('#umkm').innerHTML = list.length ? list.map(u => {
     const wa = u.wa ? waIntl(u.wa) : '';
     // Petunjuk arah: link Google Maps dari petugas; bila kosong, cari berdasarkan nama dan alamat toko.
-    const arah = linkMaps(u.maps_url) || (u.alamat ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${u.nama}, ${u.alamat}, Karang Bahagia, Bekasi`)}` : '');
+    const arah = linkMaps(u.maps_url) || (u.alamat ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${u.nama}, ${u.alamat}, Karangbahagia, Bekasi`)}` : '');
     const foto = safeUrl(u.foto_url);
     return `<article class="toko">
       ${foto ? `<img class="toko-foto" src="${esc(foto)}" alt="" loading="lazy">` : ''}
       <div class="toko-isi"><span class="kat">${esc(u.kategori)}</span><h3>${esc(u.nama)}</h3>
         ${u.alamat ? `<p class="toko-alamat">${esc(u.alamat)}</p>` : ''}
         ${u.deskripsi ? `<p class="small muted">${esc(u.deskripsi)}</p>` : ''}${u.harga ? `<p class="small"><b>${esc(u.harga)}</b></p>` : ''}</div>
-      <div class="toko-aksi">${wa ? `<a class="btn" href="#" data-wa="Halo ${esc(u.nama)}, saya lihat di website Desa Karang Bahagia dan ingin bertanya." data-wa-no="${esc(wa)}">WhatsApp</a>` : ''}
+      <div class="toko-aksi">${wa ? `<a class="btn" href="#" data-wa="Halo ${esc(u.nama)}, saya lihat di website Desa Karangbahagia dan ingin bertanya." data-wa-no="${esc(wa)}">WhatsApp</a>` : ''}
         ${arah ? `<a class="btn alt" href="${esc(arah)}" target="_blank" rel="noopener">Petunjuk arah</a>` : ''}</div>
     </article>`;
   }).join('') : `<p class="empty">${umkmCache.length ? 'Tidak ada toko yang cocok dengan pencarian.' : 'Belum ada toko yang terdaftar.'}</p>`;
@@ -617,7 +617,7 @@ function pengumumanHal() {
     const p = pengumumanCache.find(x => x.id === id);
     if (!p) { box.innerHTML = '<a class="kembali" href="pengumuman.html">Semua pengumuman</a><p class="empty">Pengumuman ini tidak ditemukan. Mungkin sudah dihapus atau alamatnya salah.</p>'; return; }
     $('#judul-daftar-pg')?.remove();
-    document.title = `${p.judul} – Pengumuman Desa Karang Bahagia`;
+    document.title = `${p.judul} – Pengumuman Desa Karangbahagia`;
     $('.kepala-hal .jejak').innerHTML = '<a href="index.html">Beranda</a> / <a href="pengumuman.html">Pengumuman</a>';
     $('.kepala-hal h1').textContent = p.judul;
     $('.kepala-hal h1 + p').textContent = `Diumumkan ${tanggalID(p.tanggal)}${p.berlaku_sampai ? `, berlaku sampai ${tanggalID(p.berlaku_sampai)}` : ''}.`;
@@ -640,7 +640,7 @@ function gagalMuat() {
   const off = $('#lapor-off');
   if (off) off.innerHTML = 'Formulir pengaduan gagal dimuat karena website tidak dapat terhubung ke server desa. '
     + 'Periksa koneksi internet lalu muat ulang halaman. Bisa juga menyampaikan laporan lewat '
-    + '<a href="#" data-wa="Halo petugas Desa Karang Bahagia, saya ingin menyampaikan laporan:">WhatsApp kantor desa</a>.<br>' + ulang;
+    + '<a href="#" data-wa="Halo petugas Desa Karangbahagia, saya ingin menyampaikan laporan:">WhatsApp kantor desa</a>.<br>' + ulang;
   const ck = $('#ck-hasil');
   if (ck) ck.innerHTML = '<p class="muted">Cek status belum bisa dipakai karena website tidak dapat terhubung ke server desa. '
     + 'Muat ulang halaman setelah koneksi internet normal.</p>';
@@ -654,7 +654,7 @@ function gagalMuat() {
   if (!sb) { // database belum dikonfigurasi di js/config.js
     const off = $('#lapor-off');
     if (off) off.innerHTML = 'Formulir pengaduan aktif setelah database website tersambung. Sementara itu, sampaikan laporan lewat '
-      + '<a href="#" data-wa="Halo petugas Desa Karang Bahagia, saya ingin menyampaikan laporan:">WhatsApp kantor desa</a>.';
+      + '<a href="#" data-wa="Halo petugas Desa Karangbahagia, saya ingin menyampaikan laporan:">WhatsApp kantor desa</a>.';
     if ($('#ck-hasil')) $('#ck-hasil').innerHTML = '';
     return;
   }

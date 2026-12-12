@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Layanan Surat – Admin Desa Karang Bahagia</title>
+<title>Layanan Surat – Admin Desa Karangbahagia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex, nofollow">
@@ -53,12 +53,11 @@ textarea{min-height:70px;resize:vertical}
 .previewwrap{background:#e3e6e2;border-radius:8px;padding:16px;overflow:hidden;overflow-anchor:none}
 .pagebox{margin:0 auto;position:relative}
 #page{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);transform-origin:top left;position:absolute;left:0;top:0;font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.45;color:#000;padding:12mm 20mm 15mm 25mm}
-.kop{display:flex;align-items:center;border-bottom:3.5px double #000;padding-bottom:6px;margin-bottom:14px}
-.kop img{width:22mm;height:auto}
-.kop .kt{flex:1;text-align:center;padding-right:22mm}
-.kop .l1{font-size:14pt;font-weight:bold;line-height:1.2}
-.kop .l2{font-size:17pt;font-weight:bold;line-height:1.25}
-.kop .l3{font-size:10.5pt;line-height:1.3}
+.kop{display:flex;align-items:center;gap:3mm;border-bottom:3.5px double #000;padding-bottom:5px;margin-bottom:14px}
+.kop img{width:24mm;height:auto;flex:none}
+.kop .kt{flex:1;text-align:center}
+.kop .l1,.kop .l2{font-size:16pt;font-weight:bold;line-height:1.15;letter-spacing:.2px}
+.kop .l3{font-size:11pt;line-height:1.3;margin-top:2px}
 .judul{text-align:center;margin:6px 0 14px}
 .judul .t{font-weight:bold;text-decoration:underline;font-size:13pt;text-transform:uppercase}
 .judul .n{font-size:12pt}
@@ -72,7 +71,6 @@ textarea{min-height:70px;resize:vertical}
 .ttd .sp{height:var(--sp,24mm)}
 .ttd .nm{font-weight:bold;text-decoration:underline;text-transform:uppercase}
 .kosong{color:#999}
-#page .mh-tgl{text-align:right;margin:0 0 12px}
 #page table.mh{width:100%;border-collapse:collapse;margin:0 0 14px}
 #page table.mh>tbody>tr>td{vertical-align:top;padding:0}
 #page table.mh td.mh-kanan{width:68mm;padding-left:6mm}
@@ -132,7 +130,7 @@ details.tpl summary{cursor:pointer;font-weight:600}
 <header>
   <div>
     <h1>Pembuat Surat Desa</h1>
-    <div class="sub" id="hdrsub">Desa Karang Bahagia</div>
+    <div class="sub" id="hdrsub">Desa Karangbahagia</div>
   </div>
   <nav>
     <a href="./" style="color:#fff;align-self:center;margin-right:8px;font-size:14px">← Admin</a>
@@ -328,7 +326,7 @@ const TEMPLATES = [
     {k:'nama_kegiatan',l:'Nama kegiatan / usaha',req:1,ph:'mis. pembangunan usaha Depot Air Minum'},
     {k:'luas_lahan',l:'Luas lahan (m²)',t:'number',half:1,suf:' m²'},
     {k:'luas_bangunan',l:'Luas bangunan (m²)',t:'number',half:1,suf:' m²'},
-    {k:'lokasi_kegiatan',l:'Lokasi kegiatan',req:1,ph:'Kp. ..., RT 001/RW 002, Desa Karang Bahagia, Kec. Karang Bahagia'},
+    {k:'lokasi_kegiatan',l:'Lokasi kegiatan',req:1,ph:'Kp. ..., RT 001/RW 002, Desa Karangbahagia, Kec. Karang Bahagia'},
     {k:'koordinat',l:'Titik koordinat (boleh kosong, satu titik per baris)',t:'textarea',ph:'mis. -6.251234, 107.123456'},
     {k:'keperluan',l:'Keperluan / dasar permohonan (boleh kosong)',t:'textarea',ph:'mis. sebagai persyaratan pengurusan Persetujuan Bangunan Gedung (PBG)'},
     {k:'dok_lampiran',l:'Dokumen yang dilampirkan (satu per baris)',t:'textarea',req:1,
@@ -340,7 +338,7 @@ const TEMPLATES = [
     {p:'Demikian permohonan ini kami sampaikan. Atas perhatian dan bantuannya, kami ucapkan terima kasih.'}]}
 ];
 
-const DEF_SET = {kabupaten:'Bekasi',kecamatan:'Karang Bahagia',desa:'Karang Bahagia',alamat_kantor:'',kodepos:'',telp:'',email:'',kades:'Caum',pengganti_nama:'',pengganti_jabatan:'Sekretaris Desa',kertas:'A4',format:'{kode}/{nomor}/{kodedesa}/{bulan}/{tahun}',kodedesa:'Ds.KB',digit:3,petugas:'',logo:''};
+const DEF_SET = {kabupaten:'Bekasi',kecamatan:'Karang Bahagia',desa:'Karangbahagia',alamat_kantor:'',kodepos:'',telp:'',email:'',kades:'Caum',pengganti_nama:'',pengganti_jabatan:'Sekretaris Desa',kertas:'A4',format:'{kode}/{nomor}/{kodedesa}/{bulan}/{tahun}',kodedesa:'Ds.KB',digit:3,petugas:'',logo:''};
 
 // ---------- storage ----------
 let storeOK = true, mem = null;
@@ -349,6 +347,9 @@ function load(){
   try{ const raw = localStorage.getItem(KEY); d = raw ? JSON.parse(raw) : null; }catch(e){ storeOK = false; }
   if(!d) d = {};
   d.settings = Object.assign({}, DEF_SET, d.settings||{});
+  // ejaan resmi: Desa Karangbahagia (disambung), Kecamatan Karang Bahagia (dipisah)
+  if(d.settings.desa==='Karang Bahagia') d.settings.desa = 'Karangbahagia';
+  if(d.settings.kecamatan==='Karangbahagia') d.settings.kecamatan = 'Karang Bahagia';
   d.counter = d.counter || {year:new Date().getFullYear(), last:0};
   d.letters = d.letters || [];
   d.tpl = d.tpl || {};
@@ -395,7 +396,7 @@ function tplOf(id){
 // ---------- formatting ----------
 const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function parseDate(v){ if(!v) return null; const [y,m,d]=v.split('-').map(Number); if(!y||!m||!d) return null; return {y,m,d,wd:new Date(Date.UTC(y,m-1,d)).getUTCDay()}; }
-function fmtDate(v){ const p=parseDate(v); return p ? `${String(p.d).padStart(2,'0')} ${BULAN[p.m-1]} ${p.y}` : ''; }
+function fmtDate(v){ const p=parseDate(v); return p ? `${p.d} ${BULAN[p.m-1]} ${p.y}` : ''; }
 function fmtHari(v){ const p=parseDate(v); return p ? `${HARI[p.wd]}, ${fmtDate(v)}` : ''; }
 function todayISO(){ const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`; }
 
@@ -468,26 +469,26 @@ function isiBody(t, c, data){
   });
   return h;
 }
-// Surat dari warga ke instansi: tanggal di kanan, nomor/perihal + alamat tujuan, ditandatangani pemohon
+// Surat permohonan ke instansi: nomor/perihal + alamat tujuan; tempat & tanggal di atas tanda tangan pemohon
 function renderPermohonan(t, data, S, c, nomor){
   const tgl = fmtDate(data._tanggal) || '……………', desa = data._pemohon==='desa';
   const pengganti = data._signer==='pengganti';
   const jabDesa = pengganti ? `a.n. Kepala Desa ${esc(S.desa)}<br>${esc(S.pengganti_jabatan)}` : `Kepala Desa ${esc(S.desa)}`;
   const baris = desa ? [['Nomor', nomor ? esc(nomor) : '<span class="kosong">(diberikan saat disimpan)</span>', 'html']] : [['Nomor', c.no_surat?'{no_surat}':'-']];
-  let h = (desa ? kopHTML(S) : '') + `<div class="mh-tgl">${esc(S.desa)}, ${tgl}</div>
-  <table class="mh"><tr><td>${tableHTML(baris.concat([['Lampiran',c.lampiran?'{lampiran}':'-'],['Perihal','{perihal}']]), c)}</td>
+  const tempatTgl = `${esc(S.desa)}, ${tgl}`;
+  let h = (desa ? kopHTML(S) : '') + `<table class="mh"><tr><td>${tableHTML(baris.concat([['Lampiran',c.lampiran?'{lampiran}':'-'],['Perihal','{perihal}']]), c)}</td>
   <td class="mh-kanan"><div>Kepada</div><div class="mh-yth"><span>Yth.</span><b>${fill('{tujuan}',c)}</b></div><div class="mh-di">di –</div><div class="mh-tmp">Tempat</div></td></tr></table>`;
   h += isiBody(desa ? Object.assign({}, t, {body:t.body.map(b=> b.tbl ? {tbl:b.tbl.map(r=> r[0]==='Pekerjaan' ? ['Jabatan'].concat(r.slice(1)) : r)} : b)}) : t, c, data);
-  if(desa) return h + `<div class="ttd"><div></div><div class="blk"><div>Pemohon,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
+  if(desa) return h + `<div class="ttd"><div></div><div class="blk"><div>${tempatTgl}</div><div>Pemohon,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
   const tahu = data._mengetahui ? `<div class="blk"><div>Mengetahui,</div><div>${jabDesa}</div><div class="sp"></div><div class="nm">${esc((pengganti?S.pengganti_nama:S.kades)||'……………')}</div></div>` : '<div></div>';
-  h += `<div class="ttd">${tahu}<div class="blk"><div>&nbsp;</div><div>Pemohon,</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
+  h += `<div class="ttd">${tahu}<div class="blk"><div>${tempatTgl}</div><div>Pemohon,</div><div class="sp"></div><div class="nm">${esc(c.nama||'……………')}</div></div></div>`;
   return h;
 }
 
 function kopHTML(S){
   const logo = S.logo || LOGO_DEFAULT;
   const kontak = [S.telp?`Telp. ${esc(S.telp)}`:'', S.email?`Email: ${esc(S.email)}`:''].filter(Boolean).join(' &middot; ');
-  const alamat = S.alamat_kantor ? esc(S.alamat_kantor)+(S.kodepos?` Kode Pos ${esc(S.kodepos)}`:'') : '<span class="kosong">[Alamat kantor desa: isi di Pengaturan]</span>';
+  const alamat = S.alamat_kantor ? esc(S.alamat_kantor.trim().replace(/[,.\s]+$/,''))+(S.kodepos?` ${esc(S.kodepos)}`:'') : '<span class="kosong">[Alamat kantor desa: isi di Pengaturan]</span>';
   let h = `<div class="kop"><img src="${logo}" alt="Logo"><div class="kt">
     <div class="l1">PEMERINTAH KABUPATEN ${esc(S.kabupaten.toUpperCase())}</div>
     <div class="l1">KECAMATAN ${esc(S.kecamatan.toUpperCase())}</div>
