@@ -321,6 +321,7 @@ const TEMPLATES = [
     {k:'pekerjaan',l:'Pekerjaan',req:1,half:1,ph:'mis. Petani, Wiraswasta, Direktur CV ...',warga:1},
     {k:'no_hp',l:'No. telepon / HP',req:1,half:1,ph:'mis. 0812 3456 7890',warga:1},
     {k:'alamat',l:'Alamat pemohon (kampung, RT/RW)',req:1,ph:'Kp. ..., RT 001/RW 002',warga:1},
+    {k:'alamat_desa',l:'Alamat pemohon (Pemerintah Desa)',t:'textarea',req:1,desa:1,ph:'mis. Jl. Pulo Bambu No. 44, Desa Karangbahagia, Kecamatan Karang Bahagia, Kabupaten Bekasi'},
     {k:'nama_kegiatan',l:'Nama kegiatan / usaha',req:1,ph:'mis. pembangunan usaha Depot Air Minum'},
     {k:'luas_lahan',l:'Luas lahan (m²)',t:'number',half:1,suf:' m²'},
     {k:'luas_bangunan',l:'Luas bangunan (m²)',t:'number',half:1,suf:' m²'},
@@ -432,7 +433,7 @@ function context(t, data, S){
       const pengganti = data._signer==='pengganti';
       c.nama = ((pengganti ? S.pengganti_nama : S.kades)||'').toUpperCase();
       c.pekerjaan = pengganti ? `${S.pengganti_jabatan} Desa ${S.desa}`.replace(/Desa Desa/,'Desa') : `Kepala Desa ${S.desa}`;
-      c.alamat_lengkap = alamatLengkap(S.alamat_kantor, S);
+      c.alamat_lengkap = (data.alamat_desa||'').trim().replace(/\s*\n\s*/g,' ') || alamatLengkap(S.alamat_kantor, S);
       c.nik = ''; c.no_hp = S.telp||'';
     }
   }
@@ -580,8 +581,8 @@ function renderForm(){
   if(t.identitas) h += `<h3>${esc(t.labelIdentitas||'Identitas pemohon')}</h3>` + groupHTML(STD, dis);
   const desa = t.bentuk==='permohonan' && cur.data._pemohon==='desa';
   if(t.bentuk==='permohonan') h += `<h3>Pemohon</h3><label class="f"><span>Siapa yang mengajukan?</span><select name="_pemohon" ${dis?'disabled':''}><option value="warga" ${!desa?'selected':''}>Warga / pelaku usaha (surat atas nama warga, tanpa kop)</option><option value="desa" ${desa?'selected':''}>Pemerintah Desa (kop desa, ditandatangani Kepala Desa)</option></select></label>`;
-  h += `<h3>Isian surat ${esc(t.nama)}</h3>` + groupHTML(t.fields.filter(f=>!(desa && f.warga)), dis);
-  if(desa) h += `<h3>Penandatanganan</h3><p class="hint" style="margin:-4px 0 10px">Nama, jabatan, alamat, dan telepon pemohon diambil dari Pengaturan (data kantor desa).</p><div class="row2">
+  h += `<h3>Isian surat ${esc(t.nama)}</h3>` + groupHTML(t.fields.filter(f=> desa ? !f.warga : !f.desa), dis);
+  if(desa) h += `<h3>Penandatanganan</h3><p class="hint" style="margin:-4px 0 10px">Nama, jabatan, dan telepon pemohon diambil dari Pengaturan. Alamat bisa diubah di isian di atas.</p><div class="row2">
     <label class="f"><span>Tanggal surat</span><input type="date" name="_tanggal" value="${esc(cur.data._tanggal)}" ${dis?'disabled':''}></label>
     <label class="f"><span>Ditandatangani oleh</span><select name="_signer" ${dis?'disabled':''}><option value="kades" ${cur.data._signer!=='pengganti'?'selected':''}>Kepala Desa</option><option value="pengganti" ${cur.data._signer==='pengganti'?'selected':''}>a.n. Kepala Desa (pengganti)</option></select></label></div>`;
   else if(t.bentuk==='permohonan') h += `<h3>Penandatanganan</h3><p class="hint" style="margin:-4px 0 10px">Surat ini ditandatangani pemohon. Nomor agenda desa tetap dicatat di Riwayat, tapi tidak dicetak di surat.</p><div class="row2">
@@ -604,7 +605,7 @@ function renderForm(){
     });
     // gambar ulang hanya bila nilainya berubah: menggambar ulang pratinjau saat kotak isian kehilangan fokus
     // menggeser halaman, sehingga klik "Simpan" langsung setelah mengetik bisa meleset
-    el.addEventListener('change', ()=>{ const v = el.type==='checkbox' ? el.checked : el.value; if(cur.data[el.name]===v) return; cur.data[el.name] = v; if(el.name==='_pemohon'){ renderForm(); } renderPreview(); });
+    el.addEventListener('change', ()=>{ const v = el.type==='checkbox' ? el.checked : el.value; if(cur.data[el.name]===v) return; cur.data[el.name] = v; if(el.name==='_pemohon'){ if(v==='desa' && !(cur.data.alamat_desa||'').trim()) cur.data.alamat_desa = alamatLengkap(DB.settings.alamat_kantor, DB.settings); renderForm(); } renderPreview(); });
   });
   const li = document.getElementById('lockinfo');
   if(cur.locked){ li.style.display='block'; li.textContent = `Tersimpan dengan nomor ${cur.locked.nomor}. Data dikunci agar sama dengan arsip.`; }
@@ -636,7 +637,7 @@ function newLetter(id){ cur = {tpl:id, data:freshData(tplOf(id)), locked:null}; 
 function validate(t){
   const errs=[]; const form=document.getElementById('form');
   const desa = t.bentuk==='permohonan' && cur.data._pemohon==='desa';
-  allFields(t).filter(f=>!(desa && f.warga)).forEach(f=>{
+  allFields(t).filter(f=> desa ? !f.warga : !f.desa).forEach(f=>{
     const v=(cur.data[f.k]??'').toString().trim();
     const el=form.querySelector(`[name="${f.k}"]`);
     let bad=false;
