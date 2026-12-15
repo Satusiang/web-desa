@@ -379,8 +379,7 @@ const TPL_BA = [
     {k:'kantor_jalan',l:'Alamat kantor desa: jalan',req:1,half:1,def:'{jalan_kantor}'},
     {k:'kantor_rtrw',l:'Alamat kantor desa: RT/RW',half:1,ph:'mis. 001/001'},
     {k:'pemilik_lahan',l:'Pemilik lahan',req:1,def:'Desa {desa}'}].concat(F_LAHAN, [
-    {k:'daftar_ttd',l:'Lembar 2 – yang menyepakati (boleh kosong): satu orang per baris, Nama | Jabatan',t:'textarea',ph:'mis.\nDadang | Sekretaris Desa\nH. Udin | Tokoh Masyarakat'},
-    {k:'jumlah_ttd',l:'Jumlah baris tabel lembar 2',t:'number',half:1,def:'17'}]),
+    ]),
    body:[
     {judulBA:['Berita Acara Penetapan Lokasi','{nama_kegiatan}','Tahun Anggaran {tahun_anggaran}'],nomor:1},
     {p:'Pada hari ini, {hari_surat}, tanggal {tanggal_terbilang}, bulan {bulan_surat}, tahun {tahun_terbilang}, yang bertanda tangan di bawah ini:'},
@@ -391,18 +390,13 @@ const TPL_BA = [
     {tbl:[['Desa','{lahan_desa}'],['Luas Lahan','{lahan_luas}'],['Alamat','{lahan_alamat}'],['Jalan','{lahan_jalan}'],['RT/RW','{lahan_rtrw}'],['Kecamatan','{lahan_kecamatan}'],['Kabupaten/Kota','{lahan_kabupaten}'],['Provinsi','{lahan_provinsi}'],['Titik Koordinat','','label'],['\u00a0\u00a0\u00a0- Lintang','{lintang}'],['\u00a0\u00a0\u00a0- Bujur','{bujur}'],['No. Alas Hak/Sertifikat','{alas_hak}']]},
     {p:'untuk digunakan sebagai lahan kegiatan {nama_kegiatan} Tahun Anggaran {tahun_anggaran}.'},
     {p:'Demikian Berita Acara Penetapan Lokasi ini dibuat dengan sebenar-benarnya dan tanpa paksaan atau tekanan dari pihak mana pun, untuk dipergunakan sebagaimana mestinya.'},
-    {ttdBA:['Menyetujui,','Kepala Desa {desa}'],materai:'(Cap dan Materai 10.000)'},
-    {pisah:1},{kop:1},
-    {judulBA:['Berita Acara Penetapan Lokasi','Kegiatan {nama_kegiatan}','Tahun Anggaran {tahun_anggaran}']},
-    {p:'Disepakati oleh Perangkat Desa, Tokoh Masyarakat, dan Pengurus Lembaga:',cls:'tengah'},
-    {hadir:['No.','Nama','Jabatan','Tanda Tangan'],isi:'daftar_ttd',baris:'jumlah_ttd'}]},
+    {ttdBA:['Menyetujui,','Kepala Desa {desa}'],materai:'(Cap dan Materai 10.000)'}]},
   {id:'ba_musdes',nama:'BA Hasil Musyawarah',judul:'Berita Acara Hasil Musyawarah Desa',kode:'005',identitas:false,bentuk:'ba',
    fields:[
     {k:'nama_kegiatan',l:'Nama kegiatan',req:1,def:'Budi Daya Ikan Tematik Sistem Resirkulasi'}].concat(F_LAHAN, [
     {k:'status_lahan',l:'Status kepemilikan lahan',req:1,def:'Milik desa (tanah kas desa)'},
     {k:'pengelola',l:'Pengelola kegiatan yang ditunjuk (boleh kosong)',ph:'mis. Kelompok Pembudidaya Ikan (Pokdakan) ...'},
-    {k:'daftar_hadir',l:'Daftar hadir (boleh kosong): satu orang per baris, Nama | Unsur',t:'textarea',ph:'mis.\nCaum | Pemerintah Desa\nH. Udin | Tokoh Masyarakat'},
-    {k:'jumlah_hadir',l:'Jumlah baris daftar hadir',t:'number',half:1,def:'15'}]),
+    ]),
    body:[
     {judulBA:['Berita Acara Hasil Musyawarah Desa','Kegiatan {nama_kegiatan}'],nomor:1},
     {p:'Pada hari {hari_surat}, tanggal {tanggal_surat}, telah dilaksanakan musyawarah Desa {desa} yang dihadiri oleh pemerintah desa, perangkat desa, tokoh masyarakat, calon pengelola kegiatan, dan perwakilan warga sekitar lokasi kegiatan. Berdasarkan hasil musyawarah, seluruh peserta menyepakati hal-hal sebagai berikut:'},
@@ -430,11 +424,24 @@ const TPL_BA = [
     {p:'Seluruh peserta musyawarah menyatakan kesanggupan untuk mendukung pelaksanaan kegiatan dan menjalankan hasil kesepakatan dengan penuh tanggung jawab agar kegiatan {nama_kegiatan} dapat berhasil dan terus berjalan.',cls:'ind'},
     {p:'Demikian berita acara ini dibuat dengan sebenar-benarnya berdasarkan hasil musyawarah dan kesepakatan bersama, tanpa paksaan atau tekanan dari pihak mana pun, untuk digunakan sebagaimana mestinya.'},
     {p:'Daftar hadir, daftar persetujuan masyarakat, dan dokumen pendukung hasil musyawarah menjadi bagian yang tidak terpisahkan dari berita acara ini.'},
-    {ttdBA:['Kepala Desa {desa}'],materai:'Materai dan Cap Basah'},
-    {pisah:1},
-    {judulBA:['Daftar Hadir dan Persetujuan Hasil Musyawarah Desa']},
-    {p:'(Diisi oleh unsur pemerintah desa, perangkat desa, tokoh masyarakat, calon pengelola kegiatan, dan perwakilan warga sekitar lokasi kegiatan.)',cls:'tengah kecil'},
-    {hadir:['No.','Nama','Perwakilan Unsur','Tanda Tangan'],isi:'daftar_hadir',baris:'jumlah_hadir'}]}];
+    {ttdBA:['Kepala Desa {desa}'],materai:'Materai dan Cap Basah'}]},
+  // Daftar hadir berdiri sendiri: kop desa, judul bebas, tabel tanda tangan (berlanjut ke lembar berikut bila banyak)
+  {id:'daftar_hadir',nama:'Daftar Hadir',judul:'Daftar Hadir',kode:'',identitas:false,bentuk:'ba',tanpaNomor:true,
+   fields:[
+    {k:'judul_atas',l:'Judul',req:1,def:'Daftar Hadir'},
+    {k:'nama_kegiatan',l:'Nama kegiatan (baris kedua judul)',req:1,ph:'mis. Musyawarah Desa Penetapan Lokasi Budi Daya Ikan Tematik Sistem Resirkulasi'},
+    {k:'keterangan',l:'Keterangan di bawah judul (boleh kosong)',t:'textarea',ph:'mis. Disepakati oleh Perangkat Desa, Tokoh Masyarakat, dan Pengurus Lembaga'},
+    {k:'waktu',l:'Waktu (boleh kosong)',half:1,ph:'mis. 09.00 WIB s.d. selesai'},
+    {k:'tempat',l:'Tempat',req:1,half:1,def:'Aula Kantor Desa {desa}'},
+    {k:'kolom_ketiga',l:'Judul kolom ketiga',t:'select',o:['Jabatan','Perwakilan Unsur','Alamat','Instansi / Lembaga','RT/RW'],req:1,half:1,def:'Jabatan'},
+    {k:'jumlah_baris',l:'Jumlah baris',t:'number',req:1,half:1,def:'20'},
+    {k:'daftar_nama',l:'Nama peserta (boleh kosong untuk diisi tangan): satu orang per baris, Nama | isi kolom ketiga',t:'textarea',ph:'mis.\nCaum | Kepala Desa\nH. Udin | Tokoh Masyarakat'}],
+   body:[
+    {judulBA:['{judul_atas}','{nama_kegiatan}']},
+    {p:'{keterangan}',cls:'tengah',jika:'keterangan'},
+    {tbl:[['Hari/Tanggal','{hari_tanggal}'],['Waktu','{waktu}',0,1],['Tempat','{tempat}']]},
+    {hadir:['No.','Nama','{kolom_ketiga}','Tanda Tangan'],isi:'daftar_nama',baris:'jumlah_baris',perLembar:20,kopLanjut:1,lanjut:'{judul_atas} {nama_kegiatan} (lanjutan)'},
+    {ttdBA:['Mengetahui,','Kepala Desa {desa}'],materai:'',jika:'_mengetahui'}]}];
 TEMPLATES.push(...TPL_BA);
 
 const DEF_SET = {kabupaten:'Bekasi',kecamatan:'Karang Bahagia',desa:'Karangbahagia',alamat_kantor:'',kodepos:'',telp:'',email:'',kades:'Caum',pengganti_nama:'',pengganti_jabatan:'Sekretaris Desa',kertas:'A4',format:'{kode}/{nomor}/{kodedesa}/{bulan}/{tahun}',kodedesa:'Ds.KB',digit:3,petugas:'',logo:''};
@@ -537,7 +544,7 @@ function context(t, data, S){
   c.alamat_lengkap = alamatLengkap(c.alamat, S);
   const tg = parseDate(data._tanggal);
   if(tg){ c.hari_surat = HARI[tg.wd]; c.tanggal_surat = fmtDate(data._tanggal); c.bulan_surat = BULAN[tg.m-1];
-    c.tanggal_terbilang = kapital(terbilang(tg.d)); c.tahun_terbilang = kapital(terbilang(tg.y)); }
+    c.hari_tanggal = `${HARI[tg.wd]}, ${fmtDate(data._tanggal)}`; c.tanggal_terbilang = kapital(terbilang(tg.d)); c.tahun_terbilang = kapital(terbilang(tg.y)); }
   c.kades = (S.kades||'').toUpperCase();
   c.pengelola_kalimat = c.pengelola ? `, yaitu ${c.pengelola}` : '';
   if(t.bentuk==='permohonan'){
@@ -572,22 +579,28 @@ function daftarHTML(teks){
   return li.length ? '<ol class="lamp">'+li.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>' : '<p><span class="kosong">(daftar lampiran)</span></p>';
 }
 // tabel daftar hadir / tanda tangan: baris dari isian "Nama | Jabatan", sisanya kosong untuk diisi tangan
-function hadirHTML(b, data){
+function hadirHTML(b, data, c){
   const isi = String(data[b.isi]||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>x.split('|').map(y=>y.trim()));
-  const n = Math.max(isi.length, Math.min(60, Number(data[b.baris])||0));
-  let h = '<table class="hadir"><thead><tr>'+b.hadir.map(k=>`<th>${esc(k)}</th>`).join('')+'</tr></thead><tbody>';
-  for(let i=0;i<n;i++){ const r=isi[i]||[]; h += `<tr><td class="no">${i+1}.</td><td>${esc(r[0]||'')}</td><td>${esc(r[1]||'')}</td><td class="tt ${i%2?'genap':''}">${i+1}.</td></tr>`; }
+  const n = Math.max(isi.length, Math.min(200, Number(data[b.baris])||0));
+  const kepala = '<table class="hadir"><thead><tr>'+b.hadir.map(k=>`<th>${fill(k,c)}</th>`).join('')+'</tr></thead><tbody>';
+  const per = b.perLembar || n || 1;
+  let h = kepala;
+  for(let i=0;i<n;i++){
+    if(i && i%per===0) h += '</tbody></table><!--LEMBAR-->' + (b.kopLanjut ? kopHTML(data._S) : '') + (b.lanjut ? `<div class="ba-judul">${fill(b.lanjut,c)}</div>` : '') + kepala;
+    const r=isi[i]||[]; h += `<tr><td class="no">${i+1}.</td><td>${esc(r[0]||'')}</td><td>${esc(r.slice(1).join(' | '))}</td><td class="tt ${i%2?'genap':''}">${i+1}.</td></tr>`;
+  }
   return h+'</tbody></table>';
 }
 function isiBody(t, c, data, nomor){
   let h='';
   t.body.forEach(b=>{
+    if(b.jika){ const v = data[b.jika]; if(!(v===true || (typeof v==='string' && v.trim()))) return; } // blok hanya tampil bila isiannya diisi/dicentang
     if('p' in b) h += `<p${b.cls?` class="${b.cls}"`:''}>${fill(b.p,c)}</p>`;
     else if(b.h) h += `<p class="ba-h">${fill(b.h,c)}</p>`;
     else if(b.pisah) h += '<!--LEMBAR-->';
     else if(b.kop) h += kopHTML(data._S);
     else if(b.judulBA) h += `<div class="ba-judul">${b.judulBA.map(x=>`<div>${fill(x,c)}</div>`).join('')}${b.nomor?`<div class="n">Nomor: ${nomor?esc(nomor):'<span class="kosong">(diberikan saat disimpan)</span>'}</div>`:''}</div>`;
-    else if(b.hadir) h += hadirHTML(b, data);
+    else if(b.hadir) h += hadirHTML(b, data, c);
     else if(b.ttdBA) h += `<div class="ttd"><div></div><div class="blk">${b.ttdBA.map(x=>`<div>${fill(x,c)}</div>`).join('')}<div class="materai">${esc(b.materai||'')}</div><div class="nm">${esc(c.kades||'……………')}</div></div></div>`;
     else if(b.id) h += tableHTML(ID_ROWS, c);
     else if(b.tbl) h += tableHTML(b.tbl, c);
@@ -717,7 +730,10 @@ function renderForm(){
   const desa = t.bentuk==='permohonan' && cur.data._pemohon==='desa';
   if(t.bentuk==='permohonan') h += `<h3>Pemohon</h3><label class="f"><span>Siapa yang mengajukan?</span><select name="_pemohon" ${dis?'disabled':''}><option value="warga" ${!desa?'selected':''}>Warga / pelaku usaha (surat atas nama warga, tanpa kop)</option><option value="desa" ${desa?'selected':''}>Pemerintah Desa (kop desa, ditandatangani Kepala Desa)</option></select></label>`;
   h += `<h3>Isian surat ${esc(t.nama)}</h3>` + groupHTML(t.fields.filter(f=> desa ? !f.warga : !f.desa), dis);
-  if(t.bentuk==='ba') h += `<h3>Penandatanganan</h3><p class="hint" style="margin:-4px 0 10px">Ditandatangani Kepala Desa (nama dari Pengaturan). Hari dan tanggal di isi berita acara mengikuti tanggal ini.</p>
+  if(t.id==='daftar_hadir') h += `<h3>Tanggal &amp; tanda tangan</h3>
+    <label class="f"><span>Hari/tanggal kegiatan</span><input type="date" name="_tanggal" value="${esc(cur.data._tanggal)}" ${dis?'disabled':''}></label>
+    <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="_mengetahui" style="width:auto" ${cur.data._mengetahui?'checked':''} ${dis?'disabled':''}> <span style="margin:0">Tambahkan "Mengetahui, Kepala Desa" di bawah tabel</span></label>`;
+  else if(t.bentuk==='ba') h += `<h3>Penandatanganan</h3><p class="hint" style="margin:-4px 0 10px">Ditandatangani Kepala Desa (nama dari Pengaturan). Hari dan tanggal di isi berita acara mengikuti tanggal ini.</p>
     <label class="f"><span>Tanggal berita acara</span><input type="date" name="_tanggal" value="${esc(cur.data._tanggal)}" ${dis?'disabled':''}></label>`;
   else if(desa) h += `<h3>Penandatanganan</h3><p class="hint" style="margin:-4px 0 10px">Nama, jabatan, dan telepon pemohon diambil dari Pengaturan. Alamat bisa diubah di isian di atas.</p><div class="row2">
     <label class="f"><span>Tanggal surat</span><input type="date" name="_tanggal" value="${esc(cur.data._tanggal)}" ${dis?'disabled':''}></label>
@@ -745,7 +761,7 @@ function renderForm(){
     el.addEventListener('change', ()=>{ const v = el.type==='checkbox' ? el.checked : el.value; if(cur.data[el.name]===v) return; cur.data[el.name] = v; if(el.name==='_pemohon'){ if(v==='desa' && !(cur.data.alamat_desa||'').trim()) cur.data.alamat_desa = alamatLengkap(DB.settings.alamat_kantor, DB.settings); renderForm(); } renderPreview(); });
   });
   const li = document.getElementById('lockinfo');
-  if(cur.locked){ li.style.display='block'; li.textContent = `Tersimpan dengan nomor ${cur.locked.nomor}. Data dikunci agar sama dengan arsip.`; }
+  if(cur.locked){ li.style.display='block'; li.textContent = (cur.locked.nomor && cur.locked.nomor!=='-' ? `Tersimpan dengan nomor ${cur.locked.nomor}.` : 'Tersimpan di Riwayat (tanpa nomor agenda).')+' Data dikunci agar sama dengan arsip.'; }
   else li.style.display='none';
   renderButtons();
 }
@@ -799,16 +815,15 @@ function saveLetter(){
     if(yr < DB.counter.year){ fe.textContent = `Tanggal surat (${yr}) lebih lama dari tahun penomoran berjalan (${DB.counter.year}). Periksa tanggal surat.`; return; }
     DB.counter = {year:yr, last:0};
   }
-  DB.counter.last += 1;
-  const urut = DB.counter.last;
   const S = JSON.parse(JSON.stringify(DB.settings));
-  const nomor = nomorText(S, t, urut, cur.data._tanggal);
-  const rec = {id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), nomor, urut, tahun:yr, tpl:t.id, jenis:t.nama, tanggal:cur.data._tanggal, nama:(t.bentuk==='permohonan' && cur.data._pemohon==='desa' ? 'Pemerintah Desa '+S.desa : (cur.data.nama||cur.data.nama_bayi||(t.bentuk==='ba' ? 'Lokasi '+(cur.data.lahan_alamat||'') : ''))).toUpperCase(), nik:(t.bentuk==='permohonan' && cur.data._pemohon==='desa') ? '' : (cur.data.nik||''), data:JSON.parse(JSON.stringify(cur.data)), settings:S, tplSnap:JSON.parse(JSON.stringify(t)), petugas:S.petugas||'', dibuat:new Date().toISOString()};
+  let urut = 0, nomor = '-';
+  if(!t.tanpaNomor){ DB.counter.last += 1; urut = DB.counter.last; nomor = nomorText(S, t, urut, cur.data._tanggal); }
+  const rec = {id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), nomor, urut, tahun:yr, tpl:t.id, jenis:t.nama, tanggal:cur.data._tanggal, nama:(t.bentuk==='permohonan' && cur.data._pemohon==='desa' ? 'Pemerintah Desa '+S.desa : (cur.data.nama||cur.data.nama_bayi||(t.id==='daftar_hadir' ? (cur.data.nama_kegiatan||'') : t.bentuk==='ba' ? 'Lokasi '+(cur.data.lahan_alamat||'') : ''))).toUpperCase(), nik:(t.bentuk==='permohonan' && cur.data._pemohon==='desa') ? '' : (cur.data.nik||''), data:JSON.parse(JSON.stringify(cur.data)), settings:S, tplSnap:JSON.parse(JSON.stringify(t)), petugas:S.petugas||'', dibuat:new Date().toISOString()};
   DB.letters.push(rec);
   save();
   cur.locked = rec;
   renderAll();
-  toast(`Tersimpan: nomor ${nomor}`);
+  toast(t.tanpaNomor ? 'Tersimpan di Riwayat.' : `Tersimpan: nomor ${nomor}`);
   cekCadangan();
 }
 function doPrint(){
@@ -893,11 +908,12 @@ document.getElementById('btnZip').onclick = ()=>{
   const css = cssSurat(), dipakai = new Set(), files=[];
   const baris = [['No','Tanggal surat','Nomor surat','Jenis surat','Nama','NIK','Keperluan','Ditandatangani oleh','Petugas','Waktu dibuat','Nama berkas']];
   list.forEach((r,i)=>{
-    let nb = namaBerkas(r.nomor)+'.html', k=2; while(dipakai.has(nb)) nb = namaBerkas(r.nomor)+`-${k++}.html`; dipakai.add(nb);
+    const dasar = r.nomor && r.nomor!=='-' ? namaBerkas(r.nomor) : namaBerkas(`${r.jenis} ${r.tanggal}`);
+    let nb = dasar+'.html', k=2; while(dipakai.has(nb)) nb = dasar+`-${k++}.html`; dipakai.add(nb);
     files.push({name:'surat/'+nb, data:berkasSurat(r, css)});
     const S = r.settings||DB.settings, d = r.data||{};
     const ttd = (r.tplSnap||{}).bentuk==='permohonan' && d._pemohon!=='desa' ? `${r.nama} (pemohon)` : d._signer==='pengganti' ? `${S.pengganti_nama||''} (a.n. Kepala Desa)` : (S.kades||'');
-    baris.push([i+1, fmtDate(r.tanggal), r.nomor, r.jenis, r.nama, r.nik ? {nik:r.nik} : '', d.keperluan||d.perihal||d.nama_kegiatan||'', ttd, r.petugas||'', (r.dibuat||'').replace('T',' ').slice(0,16), 'surat/'+nb]);
+    baris.push([i+1, fmtDate(r.tanggal), r.nomor==='-' ? '' : r.nomor, r.jenis, r.nama, r.nik ? {nik:r.nik} : '', d.keperluan||d.perihal||d.nama_kegiatan||'', ttd, r.petugas||'', (r.dibuat||'').replace('T',' ').slice(0,16), 'surat/'+nb]);
   });
   // pemisah titik koma + BOM supaya langsung rapi di Excel berbahasa Indonesia
   files.unshift({name:'daftar-surat.csv', data:'\uFEFF'+baris.map(b=>b.map(csvSel).join(';')).join('\r\n')});
